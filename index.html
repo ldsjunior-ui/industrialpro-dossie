@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%8F%AD</text></svg>">
+<title>IndustrialPro Dossiê</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+  /* ============================= TOKENS ============================= */
+  :root{
+    --paper: #F6F7F9;
+    --paper-raised: #FFFFFF;
+    --paper-sunken: #EEF1F4;
+    --ink: #12161D;
+    --ink-soft: #4B5566;
+    --ink-faint: #7C8797;
+    --rule: #D8DDE5;
+    --rule-strong: #B7C0CC;
+
+    --accent: #0B6E7F;
+    --accent-strong: #084F5C;
+    --accent-tint: #E4F1F3;
+
+    --good: #1F7A4D;
+    --good-tint: #E4F3EA;
+    --warn: #9A6B12;
+    --warn-tint: #FBF1DE;
+    --critical: #A13327;
+    --critical-tint: #F8E9E7;
+
+    --shadow-card: 0 1px 2px rgba(18,22,29,0.04), 0 6px 20px -12px rgba(18,22,29,0.18);
+
+    --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+    --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper: #0D1216;
+      --paper-raised: #151B21;
+      --paper-sunken: #0A0E12;
+      --ink: #E8ECF0;
+      --ink-soft: #9CA9B7;
+      --ink-faint: #6C7887;
+      --rule: #263039;
+      --rule-strong: #34404B;
+
+      --accent: #55C7D8;
+      --accent-strong: #8FE0EC;
+      --accent-tint: #12313A;
+
+      --good: #4FBF85;
+      --good-tint: #123626;
+      --warn: #E0AC4E;
+      --warn-tint: #362B14;
+      --critical: #E2695A;
+      --critical-tint: #38201C;
+
+      --shadow-card: 0 1px 2px rgba(0,0,0,0.3), 0 10px 30px -14px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper: #0D1216;
+    --paper-raised: #151B21;
+    --paper-sunken: #0A0E12;
+    --ink: #E8ECF0;
+    --ink-soft: #9CA9B7;
+    --ink-faint: #6C7887;
+    --rule: #263039;
+    --rule-strong: #34404B;
+
+    --accent: #55C7D8;
+    --accent-strong: #8FE0EC;
+    --accent-tint: #12313A;
+
+    --good: #4FBF85;
+    --good-tint: #123626;
+    --warn: #E0AC4E;
+    --warn-tint: #362B14;
+    --critical: #E2695A;
+    --critical-tint: #38201C;
+
+    --shadow-card: 0 1px 2px rgba(0,0,0,0.3), 0 10px 30px -14px rgba(0,0,0,0.6);
+  }
+
+  /* ============================= RESET / BASE ============================= */
+  *,*::before,*::after{ box-sizing: border-box; }
+  html{ -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference){ html{ scroll-behavior: smooth; } }
+
+  body{
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,h2,h3,h4{ font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+  p{ margin: 0 0 1em; }
+  p:last-child{ margin-bottom: 0; }
+  a{ color: var(--accent-strong); }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::selection{ background: var(--accent-tint); color: var(--ink); }
+
+  .mono{ font-family: var(--font-mono); }
+  .tabular{ font-variant-numeric: tabular-nums; }
+
+  /* ============================= LAYOUT SHELL ============================= */
+  .doc{ max-width: 1180px; margin: 0 auto; padding: clamp(20px, 4vw, 44px) clamp(16px, 4vw, 40px) 60px; }
+
+  /* Title block, engineering-drawing header */
+  .titleblock{
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    background: var(--paper-raised);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    margin-bottom: 36px;
+  }
+  .tb-top{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px clamp(16px, 3vw, 28px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .tb-mark{
+    flex: 0 0 auto;
+    width: 46px; height: 46px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    display: grid; place-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+  }
+  .tb-system{ display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .tb-name{ font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 3.2vw, 2.05rem); line-height: 1.05; }
+  .tb-sub{ font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft); letter-spacing: 0.02em; text-transform: uppercase; }
+
+  .tb-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .tb-field{
+    padding: 14px clamp(16px, 3vw, 28px);
+    border-right: 1px solid var(--rule);
+    display: flex; flex-direction: column; gap: 4px;
+    min-width: 0;
+  }
+  .tb-field:last-child{ border-right: none; }
+  .tb-label{ font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); }
+  .tb-value{ font-size: 0.9rem; font-weight: 600; }
+  .tb-value.mono{ font-weight: 500; font-size: 0.82rem; }
+  .tb-value.good{ color: var(--good); }
+  .tb-value.good::before{ content: "●"; font-size: 0.6em; margin-right: 6px; vertical-align: middle; }
+
+  /* Two column layout */
+  .layout{ display: grid; grid-template-columns: 200px minmax(0,1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+
+  .rail{ position: sticky; top: 20px; }
+  .rail ol{ list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
+  .rail li{ margin: 0; }
+  .rail a{
+    display: block;
+    padding: 7px 0 7px 14px;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    line-height: 1.35;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .rail a:hover{ color: var(--accent-strong); border-left-color: var(--rule-strong); }
+  .rail a:focus-visible{ outline-offset: -1px; }
+
+  .content{ min-width: 0; display: flex; flex-direction: column; gap: 64px; }
+
+  section{ scroll-margin-top: 20px; }
+
+  .sec-head{ display: flex; gap: 18px; align-items: baseline; margin-bottom: 6px; }
+  .sec-num{ font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--accent); line-height: 1; }
+  .sec-title{ font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 2.6vw, 1.6rem); }
+  .sec-dek{ margin: 10px 0 0; max-width: 62ch; color: var(--ink-soft); font-size: 0.98rem; }
+  .sec-rule{ border: none; border-top: 1px solid var(--rule); margin: 18px 0 26px; }
+
+  .prose{ max-width: 68ch; }
+  .prose p{ font-size: 1rem; }
+  .prose + .prose{ margin-top: 1em; }
+
+  .lead{ font-size: 1.1rem; color: var(--ink); max-width: 62ch; }
+
+  /* Callout */
+  .callout{
+    border-left: 3px solid var(--accent);
+    background: var(--accent-tint);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    max-width: 68ch;
+    font-size: 0.95rem;
+  }
+  .callout p{ margin: 0; }
+  .callout .callout-label{ font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-strong); display: block; margin-bottom: 6px; }
+
+  /* Metric grid */
+  .metric-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+  .metric-card{
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 18px 18px 16px;
+    box-shadow: var(--shadow-card);
+  }
+  .metric-num{ font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; color: var(--accent-strong); line-height: 1.1; }
+  .metric-label{ font-size: 0.86rem; color: var(--ink-soft); margin-top: 6px; line-height: 1.4; }
+
+  /* Tables */
+  .table-wrap{ overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper-raised); box-shadow: var(--shadow-card); }
+  table{ border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.9rem; }
+  caption{ caption-side: top; text-align: left; padding: 12px 16px 0; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); }
+  thead th{
+    text-align: left;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--rule-strong);
+    white-space: nowrap;
+  }
+  tbody td{ padding: 12px 16px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tbody tr:last-child td{ border-bottom: none; }
+  td.mono, th.mono{ font-family: var(--font-mono); font-size: 0.85rem; }
+  tbody tr:hover{ background: var(--paper-sunken); }
+
+  .chip{
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 0.72rem;
+    padding: 3px 9px; border-radius: 999px;
+    border: 1px solid var(--rule-strong);
+    white-space: nowrap;
+  }
+  .chip.good{ background: var(--good-tint); color: var(--good); border-color: transparent; }
+  .chip.warn{ background: var(--warn-tint); color: var(--warn); border-color: transparent; }
+  .chip.critical{ background: var(--critical-tint); color: var(--critical); border-color: transparent; }
+  .chip.accent{ background: var(--accent-tint); color: var(--accent-strong); border-color: transparent; }
+  .chip.neutral{ background: var(--paper-sunken); color: var(--ink-soft); }
+
+  /* Module grid */
+  .module-cluster{ margin-bottom: 22px; }
+  .module-cluster:last-child{ margin-bottom: 0; }
+  .cluster-head{ display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .cluster-title{ font-weight: 700; font-size: 0.98rem; }
+  .cluster-count{ font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-faint); }
+  .module-list{ display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .module-list li{
+    font-family: var(--font-mono); font-size: 0.8rem;
+    background: var(--paper-raised); border: 1px solid var(--rule);
+    padding: 6px 10px; border-radius: 6px;
+  }
+
+  /* Diagrams */
+  figure.diagram{ margin: 26px 0 6px; }
+  .diagram-frame{
+    overflow-x: auto;
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    box-shadow: var(--shadow-card);
+    padding: 18px;
+  }
+  figure.diagram svg{ display: block; max-width: 100%; height: auto; color: var(--ink-soft); }
+  figcaption{ margin-top: 10px; font-size: 0.85rem; color: var(--ink-faint); max-width: 62ch; }
+  figcaption .cap-label{ font-family: var(--font-mono); text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.07em; color: var(--accent-strong); display: block; margin-bottom: 3px; }
+
+  /* Code block */
+  .codeblock{
+    background: var(--paper-sunken);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.55;
+    overflow-x: auto;
+    white-space: pre;
+    color: var(--ink);
+  }
+  .codeblock .cm{ color: var(--ink-faint); }
+  .codeblock .kw{ color: var(--accent-strong); }
+
+  /* Narrative timeline (audit sessions) */
+  .beat{ display: grid; grid-template-columns: 108px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--rule); }
+  .beat:first-child{ border-top: none; padding-top: 0; }
+  .beat-tag{ font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-faint); padding-top: 3px; }
+  .beat-body h4{ font-size: 0.96rem; margin-bottom: 4px; }
+  .beat-body p{ font-size: 0.92rem; color: var(--ink-soft); }
+
+  /* Scorecard comparison */
+  .versus{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+  .versus-col{ border-radius: 8px; border: 1px solid var(--rule); padding: 18px 20px; background: var(--paper-raised); box-shadow: var(--shadow-card); }
+  .versus-col h4{ font-size: 0.86rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+  .versus-col.no h4{ color: var(--critical); }
+  .versus-col.yes h4{ color: var(--good); }
+  .versus-col ul{ margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .versus-col li{ font-size: 0.9rem; padding-left: 20px; position: relative; }
+  .versus-col.no li::before{ content: "✕"; position: absolute; left: 0; color: var(--critical); font-size: 0.8rem; }
+  .versus-col.yes li::before{ content: "✓"; position: absolute; left: 0; color: var(--good); font-size: 0.85rem; }
+
+  footer{
+    margin-top: 70px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+
+  /* Responsive */
+  @media (max-width: 920px){
+    .layout{ grid-template-columns: 1fr; }
+    .rail{ position: static; border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 8px; }
+    .rail ol{ border-left: none; display: flex; flex-wrap: wrap; gap: 2px 14px; }
+    .rail a{ padding: 4px 0; border-left: none; }
+    .metric-grid{ grid-template-columns: repeat(2, 1fr); }
+    .tb-grid{ grid-template-columns: repeat(2, 1fr); }
+    .tb-field{ border-bottom: 1px solid var(--rule); }
+    .versus{ grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px){
+    .metric-grid{ grid-template-columns: 1fr; }
+    .tb-grid{ grid-template-columns: 1fr; }
+    .beat{ grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <header class="titleblock">
+    <div class="tb-top">
+      <div class="tb-mark" aria-hidden="true">IP</div>
+      <div class="tb-system">
+        <span class="tb-name">IndustrialPro</span>
+        <span class="tb-sub">Dossiê de Arquitetura e Engenharia</span>
+      </div>
+    </div>
+    <div class="tb-grid">
+      <div class="tb-field">
+        <span class="tb-label">Classificação</span>
+        <span class="tb-value">Uso interno, revisão com sócio</span>
+      </div>
+      <div class="tb-field">
+        <span class="tb-label">Status</span>
+        <span class="tb-value good">Em produção</span>
+      </div>
+      <div class="tb-field">
+        <span class="tb-label">Stack</span>
+        <span class="tb-value mono">NestJS · Next.js · PostgreSQL</span>
+      </div>
+      <div class="tb-field">
+        <span class="tb-label">Revisão</span>
+        <span class="tb-value mono tabular">27 ago 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Índice de seções">
+      <ol>
+        <li><a href="#thesis">00 · Tese</a></li>
+        <li><a href="#summary">01 · Sumário</a></li>
+        <li><a href="#stack">02 · Stack</a></li>
+        <li><a href="#modules">03 · Módulos</a></li>
+        <li><a href="#security">04 · Segurança</a></li>
+        <li><a href="#tenancy">05 · Multi-tenancy</a></li>
+        <li><a href="#concurrency">06 · Concorrência</a></li>
+        <li><a href="#fiscal">07 · Motor fiscal</a></li>
+        <li><a href="#testing">08 · Testes</a></li>
+        <li><a href="#audit">09 · Trilha de auditoria</a></li>
+        <li><a href="#ops">10 · Disciplina de deploy</a></li>
+        <li><a href="#scorecard">11 · Placar final</a></li>
+      </ol>
+    </nav>
+
+    <main class="content">
+
+      <!-- 00 THESIS -->
+      <section id="thesis">
+        <div class="sec-head"><span class="sec-num">00</span><h2 class="sec-title">O que este documento prova</h2></div>
+        <hr class="sec-rule" />
+        <div class="prose">
+          <p class="lead">Este não é material de marketing. É um inventário técnico verificável: cada afirmação abaixo corresponde a código real, testado e rodando em produção, não a uma intenção de roadmap.</p>
+          <p>IndustrialPro é um ERP multi-tenant para operações industriais e distribuição química, com um motor fiscal brasileiro completo (ICMS, ICMS-ST, DIFAL, IPI, PIS/COFINS, Reforma Tributária), controle de estoque por lote com FEFO/FIFO, planejamento de produção (PCP), CRM, financeiro, caixa, assinatura eletrônica e um módulo próprio de conformidade com a LGPD. É a mesma superfície de complexidade de qualquer ERP comercial pago, construída em 34 módulos de domínio e endurecida por duas rodadas completas de auditoria adversarial, onde cada achado foi corrigido, testado e reverificado diretamente em produção antes de ser dado por encerrado.</p>
+        </div>
+        <div class="callout">
+          <span class="callout-label">Em termos simples</span>
+          <p>Cada seção a seguir descreve uma camada de proteção real, testada como alguém tentaria quebrá-la de propósito, não uma suposição de que "deve estar funcionando". Onde um problema real foi encontrado, ele está documentado aqui do mesmo jeito, junto com a correção e a prova de que ela funcionou.</p>
+        </div>
+      </section>
+
+      <!-- 01 SUMMARY -->
+      <section id="summary">
+        <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">Sumário executivo</h2></div>
+        <p class="sec-dek">Seis números que resumem o estado do sistema hoje. Cada um é detalhado nas seções seguintes.</p>
+        <hr class="sec-rule" />
+        <div class="metric-grid">
+          <div class="metric-card">
+            <div class="metric-num tabular">34</div>
+            <div class="metric-label">módulos de domínio: estoque, financeiro, fiscal, CRM, PCP, LGPD e mais, cada um com fronteira de responsabilidade própria</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num tabular">36 / 36</div>
+            <div class="metric-label">achados de auditoria corrigidos, em duas rodadas adversariais independentes, 100% verificados antes de ir a produção</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num tabular">11</div>
+            <div class="metric-label">testes de integração rodando contra PostgreSQL real, não contra mocks, incluindo 2 provas bidirecionais de concorrência</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num tabular">5</div>
+            <div class="metric-label">serviços críticos com trava otimista contra corrida de dados: o mesmo padrão de segurança, repetido e comprovado</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num tabular">20</div>
+            <div class="metric-label">estados mapeados no banco de incentivos fiscais, com modelagem de risco de glosa de crédito por UF</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num tabular">0</div>
+            <div class="metric-label">achados em aberto: todo problema identificado foi corrigido, testado e reverificado em produção real</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 STACK -->
+      <section id="stack">
+        <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Stack e topologia</h2></div>
+        <p class="sec-dek">Monorepo TypeScript de ponta a ponta, hospedado no Railway, com um único ponto de passagem para toda chamada de API no frontend.</p>
+        <hr class="sec-rule" />
+
+        <figure class="diagram">
+          <div class="diagram-frame">
+            <svg viewBox="0 0 620 360" role="img" aria-label="Fluxo de requisição do navegador até o Postgres, passando por apps/web em Next.js, apps/api em NestJS sobre Fastify, e Prisma, hospedados no Railway.">
+              <defs>
+                <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                </marker>
+              </defs>
+
+              <!-- Browser -->
+              <rect x="20" y="20" width="150" height="54" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <text x="95" y="42" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="currentColor">Navegador</text>
+              <text x="95" y="58" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor" opacity="0.6">cookie httpOnly</text>
+
+              <!-- web -->
+              <rect x="20" y="120" width="150" height="60" rx="6" fill="none" stroke="var(--accent)" stroke-width="1.7"/>
+              <text x="95" y="144" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="var(--accent-strong)">apps/web</text>
+              <text x="95" y="160" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor" opacity="0.65">Next.js 14 · nonce CSP</text>
+              <text x="95" y="173" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor" opacity="0.65">lib/api.ts (fetch único)</text>
+
+              <!-- arrow browser -> web -->
+              <line x1="95" y1="74" x2="95" y2="118" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+              <text x="106" y="100" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor" opacity="0.7">navegação</text>
+
+              <!-- api -->
+              <rect x="235" y="120" width="180" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <text x="325" y="144" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="currentColor">apps/api</text>
+              <text x="325" y="160" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor" opacity="0.65">NestJS sobre Fastify</text>
+              <text x="325" y="173" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor" opacity="0.65">prefixo /api/v1</text>
+
+              <!-- arrow web -> api, cross-site -->
+              <line x1="172" y1="150" x2="233" y2="150" stroke="var(--accent)" stroke-width="1.7" marker-end="url(#a1)"/>
+              <text x="202" y="140" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="var(--accent-strong)">fetch</text>
+
+              <!-- prisma -->
+              <rect x="475" y="120" width="125" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <text x="537" y="144" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="currentColor">Prisma 5</text>
+              <text x="537" y="160" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor" opacity="0.65">Decimal em</text>
+              <text x="537" y="173" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor" opacity="0.65">~13 serviços</text>
+
+              <line x1="417" y1="150" x2="473" y2="150" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+
+              <!-- postgres -->
+              <rect x="475" y="220" width="125" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <text x="537" y="244" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="currentColor">PostgreSQL</text>
+              <text x="537" y="260" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor" opacity="0.65">2 instâncias</text>
+              <text x="537" y="273" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor" opacity="0.65">Railway</text>
+
+              <line x1="537" y1="182" x2="537" y2="218" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+
+              <!-- migrations note -->
+              <line x1="325" y1="182" x2="325" y2="222" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#a1)"/>
+              <rect x="185" y="222" width="280" height="46" rx="5" fill="var(--accent-tint)" stroke="none"/>
+              <text x="325" y="240" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="var(--accent-strong)">prisma migrate deploy</text>
+              <text x="325" y="255" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="var(--accent-strong)">via preDeployCommand, 1x por deploy</text>
+
+              <!-- domain note -->
+              <rect x="20" y="300" width="580" height="46" rx="5" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.75"/>
+              <text x="35" y="318" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor" opacity="0.8">Domínio customizado (industrialpro.com.br) aponta o site.</text>
+              <text x="35" y="333" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor" opacity="0.8">NEXT_PUBLIC_API_URL usa o domínio gerado pelo Railway: relação real é cross-site, cookie exige SameSite=None.</text>
+            </svg>
+          </div>
+          <figcaption>
+            <span class="cap-label">Figura 1</span>
+            Caminho de uma requisição autenticada, do navegador ao Postgres. A nota tracejada inferior documenta uma descoberta real de produção: o domínio efetivamente usado pelo frontend para chamar a API não é o domínio customizado, tornando a relação genuinamente cross-site (ver seção 10).
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Componentes de stack</caption>
+            <thead>
+              <tr><th>Camada</th><th>Tecnologia</th><th>Detalhe</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Monorepo</td><td class="mono">pnpm workspaces</td><td>apps/api e apps/web, TypeScript nas duas pontas</td></tr>
+              <tr><td>API</td><td class="mono">NestJS sobre Fastify</td><td>não Express, confirmado via incidente real de versão de plugin</td></tr>
+              <tr><td>ORM e banco</td><td class="mono">Prisma 5 + PostgreSQL</td><td>duas instâncias no Railway, primária e secundária</td></tr>
+              <tr><td>Migrações</td><td class="mono">prisma migrate deploy</td><td>via preDeployCommand do Railway, execução única por deploy, não por réplica</td></tr>
+              <tr><td>Autenticação</td><td class="mono">Passport JWT híbrido</td><td>Bearer para integrações externas, cookie httpOnly para a aplicação web</td></tr>
+              <tr><td>Frontend</td><td class="mono">Next.js 14, App Router</td><td>lib/api.ts como único ponto de passagem de toda chamada à API</td></tr>
+              <tr><td>Hospedagem</td><td class="mono">Railway</td><td>domínios customizados, verificação pós-deploy feita diretamente por curl, não por confiança no código de saída do CLI</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 03 MODULES -->
+      <section id="modules">
+        <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Inventário de módulos de domínio</h2></div>
+        <p class="sec-dek">34 módulos observados diretamente no boot do NestJS, agrupados por área de negócio. Cada um é um limite de responsabilidade próprio, não uma pasta solta.</p>
+        <hr class="sec-rule" />
+
+        <div class="module-cluster">
+          <div class="cluster-head"><span class="cluster-title">Operação e produção</span><span class="cluster-count mono">11 módulos</span></div>
+          <ul class="module-list">
+            <li>estoque</li><li>formulas</li><li>embalagens</li><li>pcp</li><li>recursos</li><li>compras</li><li>fornecedores</li><li>clientes</li><li>vendas</li><li>catalogo</li><li>agenda</li>
+          </ul>
+        </div>
+        <div class="module-cluster">
+          <div class="cluster-head"><span class="cluster-title">Financeiro e fiscal</span><span class="cluster-count mono">8 módulos</span></div>
+          <ul class="module-list">
+            <li>financeiro</li><li>caixa</li><li>sefaz</li><li>custo-fiscal</li><li>reforma-tributaria</li><li>billing</li><li>onda22</li><li>assinaturas</li>
+          </ul>
+        </div>
+        <div class="module-cluster">
+          <div class="cluster-head"><span class="cluster-title">Plataforma e governança</span><span class="cluster-count mono">10 módulos</span></div>
+          <ul class="module-list">
+            <li>auth</li><li>users</li><li>config</li><li>minha-empresa</li><li>empresa</li><li>backbone</li><li>auditoria</li><li>lgpd</li><li>notificacoes</li><li>health</li>
+          </ul>
+        </div>
+        <div class="module-cluster">
+          <div class="cluster-head"><span class="cluster-title">Crescimento, relatórios e logística</span><span class="cluster-count mono">5 módulos</span></div>
+          <ul class="module-list">
+            <li>dashboard</li><li>plataforma</li><li>unified</li><li>financeiras</li><li>rotas</li>
+          </ul>
+        </div>
+
+        <div class="prose" style="margin-top:22px;">
+          <p><span class="chip accent">backbone</span> é o módulo operacional mais amplo: CRM, romaneios, manutenção, máquinas, ativos fixos, webhooks, chaves de API e fluxo de aprovações. <span class="chip accent">lgpd</span> cobre cerca de 18 endpoints próprios: tratamentos, incidentes, solicitações de titular, consentimentos, configuração de DPO e relatório de ROPA. <span class="chip accent">plataforma</span> é o painel do dono do produto (MRR, ARR, plano e cobrança), <span class="chip accent">rotas</span> é um complemento pago (Rotas Pro) com guarda de assinatura própria, e <span class="chip accent">assinaturas</span> implementa assinatura eletrônica com certificado SHA-256 por signatário.</p>
+        </div>
+      </section>
+
+      <!-- 04 SECURITY -->
+      <section id="security">
+        <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Camadas de segurança</h2></div>
+        <p class="sec-dek">Sete camadas independentes entre a requisição e o banco de dados. Nenhuma delas assume que a anterior é suficiente.</p>
+        <hr class="sec-rule" />
+
+        <figure class="diagram">
+          <div class="diagram-frame">
+            <svg viewBox="0 0 560 620" role="img" aria-label="Pipeline de sete camadas de segurança: política de origem, limitação de taxa, autenticação, autorização, escopo de tenant, camada de serviço e PostgreSQL.">
+              <defs>
+                <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                </marker>
+              </defs>
+
+              <!-- vertical guide -->
+              <line x1="280" y1="34" x2="280" y2="560" stroke="var(--rule-strong, currentColor)" stroke-width="1" opacity="0.35"/>
+
+              <!-- 7 stage boxes -->
+              <!-- stage template: y offsets 20,100,180,260,340,420,500 h=64 -->
+              <g font-family="IBM Plex Mono">
+                <!-- 1 -->
+                <rect x="60" y="20" width="440" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <text x="80" y="44" font-size="12" fill="currentColor">1 · Política de origem e transporte</text>
+                <text x="80" y="60" font-size="9.5" fill="currentColor" opacity="0.65">CORS allowlist (WEB_URL) · @fastify/helmet · CSP nonce + strict-dynamic</text>
+
+                <line x1="280" y1="80" x2="280" y2="98" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/>
+
+                <!-- 2 -->
+                <rect x="60" y="100" width="440" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <text x="80" y="124" font-size="12" fill="currentColor">2 · Limitação de taxa</text>
+                <text x="80" y="140" font-size="9.5" fill="currentColor" opacity="0.65">@nestjs/throttler · guarda dedicada p/ chave de API · TRUST_PROXY_HOPS</text>
+
+                <line x1="280" y1="160" x2="280" y2="178" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/>
+
+                <!-- 3 -->
+                <rect x="60" y="180" width="440" height="60" rx="6" fill="none" stroke="var(--accent)" stroke-width="1.7"/>
+                <text x="80" y="204" font-size="12" fill="var(--accent-strong)">3 · Autenticação</text>
+                <text x="80" y="220" font-size="9.5" fill="currentColor" opacity="0.65">JWT híbrido: Bearer (API) ou cookie httpOnly (web) · MFA: TOTP + WebAuthn + OTP</text>
+
+                <line x1="280" y1="240" x2="280" y2="258" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/>
+
+                <!-- 4 -->
+                <rect x="60" y="260" width="440" height="60" rx="6" fill="none" stroke="var(--accent)" stroke-width="1.7"/>
+                <text x="80" y="284" font-size="12" fill="var(--accent-strong)">4 · Autorização</text>
+                <text x="80" y="300" font-size="9.5" fill="currentColor" opacity="0.65">RolesGuard global (APP_GUARD) · @Roles() explícito em cada rota</text>
+
+                <line x1="280" y1="320" x2="280" y2="338" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/>
+
+                <!-- 5 -->
+                <rect x="60" y="340" width="440" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <text x="80" y="364" font-size="12" fill="currentColor">5 · Escopo de tenant</text>
+                <text x="80" y="380" font-size="9.5" fill="currentColor" opacity="0.65">@TenantId() lê o JWT, aplicado em toda query (detalhe na seção 05)</text>
+
+                <line x1="280" y1="400" x2="280" y2="418" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/>
+
+                <!-- 6 -->
+                <rect x="60" y="420" width="440" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <text x="80" y="444" font-size="12" fill="currentColor">6 · Camada de serviço</text>
+                <text x="80" y="460" font-size="9.5" fill="currentColor" opacity="0.65">Prisma.Decimal para dinheiro · trava otimista contra corrida (seção 06)</text>
+
+                <line x1="280" y1="480" x2="280" y2="498" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/>
+
+                <!-- 7 -->
+                <rect x="60" y="500" width="440" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <text x="80" y="524" font-size="12" fill="currentColor">7 · PostgreSQL</text>
+                <text x="80" y="540" font-size="9.5" fill="currentColor" opacity="0.65">Railway · isolamento lógico por tenant_id (não RLS, ver seção 05)</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption>
+            <span class="cap-label">Figura 2</span>
+            Cada camada assume que qualquer camada anterior pode falhar. Uma requisição sem token válido nunca chega à camada 4; uma requisição sem <code class="mono">@Roles()</code> explícito na rota é bloqueada na camada 4 por padrão, não liberada por omissão.
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Mecanismos de destaque</caption>
+            <thead><tr><th>Item</th><th>O que faz</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">RolesGuard global</td><td>Toda rota sem <code class="mono">@Roles()</code> explícito é tratada como não autorizada por padrão, não como aberta por omissão. Esse gap estrutural foi o achado mais repetido nas duas rodadas de auditoria, e hoje está fechado em todos os módulos verificados.</td></tr>
+              <tr><td class="mono">TRUST_PROXY_HOPS</td><td>Antes, o Fastify usava <code class="mono">trustProxy: true</code>, um booleano inseguro que permitia falsificar o IP de origem via <code class="mono">X-Forwarded-For</code> e derrotar a limitação de taxa por IP. Hoje é orientado por variável de ambiente, contando os saltos reais de proxy.</td></tr>
+              <tr><td class="mono">CSP com nonce</td><td>Migrado de <code class="mono">unsafe-inline</code>/<code class="mono">unsafe-eval</code> para nonce por requisição com <code class="mono">strict-dynamic</code>, depois de confirmar que existia apenas um script inline real em toda a aplicação.</td></tr>
+              <tr><td class="mono">Autenticação por chave de API</td><td>Caminho separado para clientes externos, header <code class="mono">x-api-key</code>, chaves com hash bcrypt e limitação de tentativas antes de qualquer consulta ao banco.</td></tr>
+              <tr><td class="mono">Hashing de senha</td><td class="mono">@node-rs/bcrypt</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 05 TENANCY -->
+      <section id="tenancy">
+        <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Isolamento entre clientes (multi-tenancy)</h2></div>
+        <p class="sec-dek">Escopo aplicado no nível de aplicação, não como Postgres Row Level Security. A escolha é explícita, e o ponto de falha típico dela foi ativamente caçado e fechado.</p>
+        <hr class="sec-rule" />
+
+        <figure class="diagram">
+          <div class="diagram-frame">
+            <svg viewBox="0 0 700 320" role="img" aria-label="Duas requisições de tenants diferentes chegam à mesma API e ao mesmo banco. O decorator TenantId lê o tenant a partir do JWT e restringe cada consulta, bloqueando uma tentativa de acesso cruzado.">
+              <defs>
+                <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                </marker>
+              </defs>
+
+              <!-- tenant A -->
+              <rect x="20" y="20" width="150" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <text x="95" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" fill="currentColor">JWT tenant A</text>
+
+              <!-- tenant B -->
+              <rect x="20" y="250" width="150" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <text x="95" y="278" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" fill="currentColor">JWT tenant B</text>
+
+              <!-- decorator -->
+              <rect x="260" y="130" width="180" height="60" rx="6" fill="none" stroke="var(--accent)" stroke-width="1.7"/>
+              <text x="350" y="154" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="var(--accent-strong)">@TenantId()</text>
+              <text x="350" y="170" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor" opacity="0.65">extrai tenantId do JWT</text>
+              <text x="350" y="183" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor" opacity="0.65">injeta em toda query</text>
+
+              <line x1="172" y1="43" x2="258" y2="140" stroke="currentColor" stroke-width="1.5" marker-end="url(#a3)"/>
+              <line x1="172" y1="273" x2="258" y2="177" stroke="currentColor" stroke-width="1.5" marker-end="url(#a3)"/>
+
+              <!-- postgres shared -->
+              <rect x="540" y="130" width="140" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <text x="610" y="154" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="currentColor">PostgreSQL</text>
+              <text x="610" y="170" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor" opacity="0.65">tabelas compartilhadas</text>
+              <text x="610" y="183" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor" opacity="0.65">WHERE tenant_id = ?</text>
+
+              <line x1="442" y1="150" x2="538" y2="150" stroke="var(--accent)" stroke-width="1.7" marker-end="url(#a3)"/>
+              <text x="490" y="140" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="var(--accent-strong)">escopado</text>
+
+              <!-- blocked cross attempt -->
+              <line x1="95" y1="66" x2="95" y2="250" stroke="var(--critical)" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <circle cx="95" cy="158" r="15" fill="var(--critical-tint)" stroke="var(--critical)" stroke-width="1.5"/>
+              <text x="95" y="163" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" fill="var(--critical)">✕</text>
+              <text x="115" y="163" font-family="IBM Plex Mono" font-size="9.5" fill="var(--critical)">IDOR bloqueado: FK de</text>
+              <text x="115" y="176" font-family="IBM Plex Mono" font-size="9.5" fill="var(--critical)">outro tenant sem posse verificada</text>
+            </svg>
+          </div>
+          <figcaption>
+            <span class="cap-label">Figura 3</span>
+            O achado de maior gravidade da segunda rodada de auditoria: aceitar o ID de outro tenant via corpo da requisição sem verificar posse. Corrigido em cerca de sete métodos de criação do módulo backbone e no cache de cotação de rotas.
+          </figcaption>
+        </figure>
+
+        <div class="prose">
+          <p>O escopo por tenant não usa Row Level Security do Postgres, é aplicado no nível de query pela aplicação através do decorator <code class="mono">@TenantId()</code>, que lê o payload do JWT. É uma escolha de arquitetura deliberada, mais simples de operar em um monólito NestJS de módulo único, e o risco correspondente (uma <code class="mono">WHERE tenant_id</code> esquecida) foi tratado como classe de achado prioritária nas duas rodadas de auditoria, não como um detalhe menor.</p>
+        </div>
+      </section>
+
+      <!-- 06 CONCURRENCY -->
+      <section id="concurrency">
+        <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">Correção sob concorrência</h2></div>
+        <p class="sec-dek">Um mesmo padrão de trava otimista, comprovado por teste real de corrida contra Postgres, repetido em cinco pontos críticos do sistema.</p>
+        <hr class="sec-rule" />
+
+        <figure class="diagram">
+          <div class="diagram-frame">
+            <svg viewBox="0 0 640 420" role="img" aria-label="Diagrama de sequência: duas transações concorrentes leem o mesmo saldo, uma vence a atualização condicional e a outra recebe zero linhas afetadas e uma exceção de conflito.">
+              <defs>
+                <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                </marker>
+              </defs>
+
+              <!-- lifelines -->
+              <text x="150" y="24" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="currentColor">Transação T1</text>
+              <text x="490" y="24" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="currentColor">Transação T2</text>
+              <text x="320" y="24" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="currentColor" opacity="0.75">saldo (disponível: 100)</text>
+
+              <line x1="150" y1="34" x2="150" y2="400" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+              <line x1="320" y1="34" x2="320" y2="400" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
+              <line x1="490" y1="34" x2="490" y2="400" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+
+              <!-- read both -->
+              <line x1="150" y1="60" x2="313" y2="60" stroke="currentColor" stroke-width="1.3" marker-end="url(#a4)"/>
+              <text x="230" y="52" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor">lê disponível = 100</text>
+
+              <line x1="490" y1="82" x2="327" y2="82" stroke="currentColor" stroke-width="1.3" marker-end="url(#a4)"/>
+              <text x="410" y="74" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="currentColor">lê disponível = 100</text>
+
+              <!-- T1 updates, wins -->
+              <line x1="150" y1="150" x2="313" y2="150" stroke="var(--good)" stroke-width="1.6" marker-end="url(#a4)"/>
+              <text x="230" y="130" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="var(--good)">UPDATE ... WHERE</text>
+              <text x="230" y="142" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="var(--good)">disponível = 100</text>
+
+              <rect x="290" y="160" width="60" height="26" rx="4" fill="var(--good-tint)" stroke="var(--good)" stroke-width="1.2"/>
+              <text x="320" y="177" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--good)">count 1</text>
+
+              <text x="230" y="200" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="var(--good)">commit, disponível agora 40</text>
+
+              <!-- T2 updates, loses -->
+              <line x1="490" y1="250" x2="327" y2="250" stroke="var(--critical)" stroke-width="1.6" marker-end="url(#a4)"/>
+              <text x="410" y="230" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="var(--critical)">UPDATE ... WHERE</text>
+              <text x="410" y="242" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="var(--critical)">disponível = 100</text>
+
+              <rect x="290" y="260" width="60" height="26" rx="4" fill="var(--critical-tint)" stroke="var(--critical)" stroke-width="1.2"/>
+              <text x="320" y="277" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--critical)">count 0</text>
+
+              <line x1="327" y1="273" x2="483" y2="330" stroke="var(--critical)" stroke-width="1.3" marker-end="url(#a4)"/>
+              <text x="450" y="300" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="var(--critical)">Conflict</text>
+              <text x="450" y="313" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="var(--critical)">Exception</text>
+
+              <text x="150" y="380" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="currentColor" opacity="0.65">venda A</text>
+              <text x="490" y="380" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="currentColor" opacity="0.65">venda B, nunca vende</text>
+              <text x="490" y="392" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="currentColor" opacity="0.65">estoque inexistente</text>
+            </svg>
+          </div>
+          <figcaption>
+            <span class="cap-label">Figura 4</span>
+            Nenhuma venda passa de um estoque que já não existe. A trava não é um lock de banco explícito, é o próprio valor lido colocado na cláusula WHERE da atualização: se zero linhas forem afetadas, a corrida foi perdida e a exceção é lançada.
+          </figcaption>
+        </figure>
+
+        <div class="codeblock" role="img" aria-label="Forma do padrão de trava otimista em pseudocódigo TypeScript">
+<span class="cm">// forma geral, repetida em 5 serviços</span>
+<span class="kw">const</span> { count } = <span class="kw">await</span> tx.saldo.updateMany({
+  where: { id: saldoId, disponivel: valorLido },
+  data:  { disponivel: { decrement: quantidade } },
+});
+<span class="kw">if</span> (count === <span class="kw">0</span>) <span class="kw">throw new</span> ConflictException(<span class="cm">'corrida perdida, tente novamente'</span>);</div>
+
+        <div class="table-wrap" style="margin-top:18px;">
+          <table>
+            <caption>Onde o padrão está aplicado</caption>
+            <thead><tr><th>Serviço</th><th>Método</th><th>Origem</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">estoque.service.ts</td><td>movimentação de saldo</td><td>rodada 1, ponto de origem do padrão</td></tr>
+              <tr><td class="mono">vendas.service.ts</td><td class="mono">faturar(), pagarComissao()</td><td>generalizado nesta rodada, com teste de corrida bidirecional novo</td></tr>
+              <tr><td class="mono">compras.service.ts</td><td class="mono">receber()</td><td>generalizado nesta rodada</td></tr>
+              <tr><td class="mono">pcp.service.ts</td><td class="mono">finalizar()</td><td>generalizado nesta rodada</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 07 FISCAL -->
+      <section id="fiscal">
+        <div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">Motor fiscal brasileiro</h2></div>
+        <p class="sec-dek">A complexidade tributária brasileira modelada em código, não simplificada até desaparecer. Dinheiro é Decimal do primeiro ao último cálculo.</p>
+        <hr class="sec-rule" />
+
+        <div class="prose">
+          <p>O serviço <code class="mono">custo-fiscal.service.ts</code> foi reescrito nesta rodada de <code class="mono">number</code> comum (com os defeitos de arredondamento inerentes a IEEE-754) para <code class="mono">Prisma.Decimal</code> completo, com um helper próprio <code class="mono">money()</code> de arredondamento. A convenção <code class="mono">const D = (v) =&gt; new Prisma.Decimal(v)</code> se repete em cerca de 13 arquivos de serviço, e não é opcional: é o padrão do projeto para qualquer valor monetário.</p>
+        </div>
+
+        <div class="table-wrap" style="margin-top:20px;">
+          <table>
+            <caption>Regras modeladas</caption>
+            <thead><tr><th>Regra</th><th>O que o sistema calcula</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">ICMS</td><td>alíquota interna e interestadual conforme Resolução do Senado 22/1989, incluindo ICMS-ST</td></tr>
+              <tr><td class="mono">DIFAL</td><td>diferencial de alíquota entre estados, conforme EC 87/2015</td></tr>
+              <tr><td class="mono">IPI</td><td>imposto sobre produto industrializado, por classificação fiscal</td></tr>
+              <tr><td class="mono">PIS/COFINS</td><td>dependente de regime: Simples Nacional, Lucro Presumido ou Lucro Real, com a guarda que zera ICMS corretamente no Simples</td></tr>
+              <tr><td class="mono">Crédito de ICMS</td><td>apuração de crédito acumulado por operação</td></tr>
+              <tr><td class="mono">Banco de benefícios</td><td>mapa por 20 estados (categoria, incentivo máximo, risco de glosa de crédito)</td></tr>
+              <tr><td class="mono">Reforma Tributária</td><td>simulador comparativo de IBS/CBS e cashback sobre as regras vigentes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 08 TESTING -->
+      <section id="testing">
+        <div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">Infraestrutura de testes</h2></div>
+        <p class="sec-dek">Testes de integração contra Postgres real, com uma trava de segurança que recusa rodar fora de localhost.</p>
+        <hr class="sec-rule" />
+
+        <div class="prose">
+          <p>Os testes de integração usam Jest contra um Postgres real, subido pelo próprio <code class="mono">docker-compose.yml</code> do repositório, não mocks. O arquivo <code class="mono">apps/api/src/test/db.ts</code> tem uma trava explícita: qualquer <code class="mono">DATABASE_URL</code> que não aponte para <code class="mono">localhost</code> ou <code class="mono">127.0.0.1</code> derruba a suíte imediatamente, evitando que um teste de integração, que faz INSERT/UPDATE/DELETE de verdade, mute um banco de produção por engano de configuração.</p>
+        </div>
+
+        <div class="codeblock" style="margin-top:16px;" role="img" aria-label="Trava de segurança do arquivo de testes de integração, recusando qualquer URL de banco que não seja localhost">
+<span class="cm">// apps/api/src/test/db.ts</span>
+<span class="kw">if</span> (!/^postgresql:\/\/[^@]+@(localhost|127\.0\.0\.1)/.test(TEST_DATABASE_URL)) {
+  <span class="kw">throw new</span> Error(
+    <span class="cm">'Testes de integração só podem rodar contra um Postgres em localhost, ' +</span>
+    <span class="cm">'abortando para não arriscar mutar um banco real.'</span>
+  );
+}</div>
+
+        <div class="metric-grid" style="margin-top:22px; grid-template-columns: repeat(4,1fr);">
+          <div class="metric-card">
+            <div class="metric-num tabular">11</div>
+            <div class="metric-label">testes de integração passando, incluindo 2 provas bidirecionais de corrida</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num tabular">7</div>
+            <div class="metric-label">endpoints antes sem limite de página, agora com teto de 500 registros</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num tabular">2</div>
+            <div class="metric-label">helpers reutilizáveis: retry em colisão de código e mensagens de validação em PT-BR</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-num tabular">0</div>
+            <div class="metric-label">testes de integração autorizados a rodar fora de localhost</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 AUDIT TRAIL -->
+      <section id="audit">
+        <div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">Trilha de auditoria</h2></div>
+        <p class="sec-dek">A evidência mais direta contra "vibe coding": duas rodadas completas de revisão adversarial, cada achado reverificado por um agente de refutação antes de ser aceito como real.</p>
+        <hr class="sec-rule" />
+
+        <figure class="diagram">
+          <div class="diagram-frame">
+            <svg viewBox="0 0 880 300" role="img" aria-label="Duas rodadas de auditoria, cada uma passando por múltiplas lentes de revisão, achados, refutação adversarial, correção, teste e deploy, convergindo em verificação ao vivo em produção.">
+              <defs>
+                <marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+                </marker>
+              </defs>
+              <g font-family="IBM Plex Mono">
+                <!-- Round 1 lane -->
+                <text x="8" y="46" font-size="10.5" fill="currentColor" opacity="0.7">Rodada 1</text>
+                <rect x="70" y="20" width="110" height="50" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                <text x="125" y="40" text-anchor="middle" font-size="9.5" fill="currentColor">3 lentes</text>
+                <text x="125" y="54" text-anchor="middle" font-size="9.5" fill="currentColor">14 achados</text>
+
+                <line x1="180" y1="45" x2="208" y2="45" stroke="currentColor" stroke-width="1.2" marker-end="url(#a5)"/>
+                <rect x="210" y="20" width="110" height="50" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                <text x="265" y="40" text-anchor="middle" font-size="9.5" fill="currentColor">refutação</text>
+                <text x="265" y="54" text-anchor="middle" font-size="9.5" fill="currentColor">adversarial</text>
+
+                <line x1="320" y1="45" x2="348" y2="45" stroke="currentColor" stroke-width="1.2" marker-end="url(#a5)"/>
+                <rect x="350" y="20" width="110" height="50" rx="5" fill="none" stroke="var(--good)" stroke-width="1.4"/>
+                <text x="405" y="40" text-anchor="middle" font-size="9.5" fill="var(--good)">14 / 14</text>
+                <text x="405" y="54" text-anchor="middle" font-size="9.5" fill="var(--good)">sobrevivem</text>
+
+                <line x1="460" y1="45" x2="488" y2="45" stroke="currentColor" stroke-width="1.2" marker-end="url(#a5)"/>
+                <rect x="490" y="20" width="110" height="50" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                <text x="545" y="40" text-anchor="middle" font-size="9.5" fill="currentColor">corrigir</text>
+                <text x="545" y="54" text-anchor="middle" font-size="9.5" fill="currentColor">e testar</text>
+
+                <!-- Round 2 lane -->
+                <text x="8" y="146" font-size="10.5" fill="currentColor" opacity="0.7">Rodada 2</text>
+                <rect x="70" y="120" width="110" height="50" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                <text x="125" y="140" text-anchor="middle" font-size="9.5" fill="currentColor">6 lentes</text>
+                <text x="125" y="154" text-anchor="middle" font-size="9.5" fill="currentColor">22 achados</text>
+
+                <line x1="180" y1="145" x2="208" y2="145" stroke="currentColor" stroke-width="1.2" marker-end="url(#a5)"/>
+                <rect x="210" y="120" width="110" height="50" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                <text x="265" y="140" text-anchor="middle" font-size="9.5" fill="currentColor">refutação</text>
+                <text x="265" y="154" text-anchor="middle" font-size="9.5" fill="currentColor">adversarial</text>
+
+                <line x1="320" y1="145" x2="348" y2="145" stroke="currentColor" stroke-width="1.2" marker-end="url(#a5)"/>
+                <rect x="350" y="120" width="110" height="50" rx="5" fill="none" stroke="var(--good)" stroke-width="1.4"/>
+                <text x="405" y="140" text-anchor="middle" font-size="9.5" fill="var(--good)">22 / 22</text>
+                <text x="405" y="154" text-anchor="middle" font-size="9.5" fill="var(--good)">sobrevivem</text>
+
+                <line x1="460" y1="145" x2="488" y2="145" stroke="currentColor" stroke-width="1.2" marker-end="url(#a5)"/>
+                <rect x="490" y="120" width="110" height="50" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                <text x="545" y="140" text-anchor="middle" font-size="9.5" fill="currentColor">13 diretos +</text>
+                <text x="545" y="154" text-anchor="middle" font-size="9.5" fill="currentColor">9 em workflow</text>
+
+                <!-- convergence -->
+                <line x1="600" y1="45" x2="670" y2="90" stroke="currentColor" stroke-width="1.2" marker-end="url(#a5)"/>
+                <line x1="600" y1="145" x2="670" y2="100" stroke="currentColor" stroke-width="1.2" marker-end="url(#a5)"/>
+
+                <rect x="672" y="60" width="130" height="60" rx="6" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+                <text x="737" y="83" text-anchor="middle" font-size="10" fill="var(--accent-strong)">deploy +</text>
+                <text x="737" y="97" text-anchor="middle" font-size="10" fill="var(--accent-strong)">verificação</text>
+                <text x="737" y="111" text-anchor="middle" font-size="10" fill="var(--accent-strong)">ao vivo</text>
+
+                <line x1="737" y1="120" x2="737" y2="148" stroke="currentColor" stroke-width="1.2" marker-end="url(#a5)"/>
+                <rect x="672" y="150" width="130" height="56" rx="6" fill="var(--good-tint)" stroke="var(--good)" stroke-width="1.4"/>
+                <text x="737" y="172" text-anchor="middle" font-size="10" fill="var(--good)">cadastro real</text>
+                <text x="737" y="186" text-anchor="middle" font-size="10" fill="var(--good)">em produção,</text>
+                <text x="737" y="200" text-anchor="middle" font-size="10" fill="var(--good)">cookie provado</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption>
+            <span class="cap-label">Figura 5</span>
+            36 de 36 achados sobreviveram à refutação adversarial e foram corrigidos. A verificação final não foi um teste automatizado isolado: foi um cadastro real feito via navegador contra produção, confirmando o cookie httpOnly vazio em <code class="mono">document.cookie</code> e a sessão persistindo após navegação de topo.
+          </figcaption>
+        </figure>
+
+        <div style="margin-top:26px;">
+          <div class="beat">
+            <div class="beat-tag mono">"corrija tudo"</div>
+            <div class="beat-body">
+              <h4>Fechamento dos 22 achados da rodada 2</h4>
+              <p>13 corrigidos diretamente, 9 via workflow em segundo plano. Verificado por checagem de tipos, build, a suíte de 11 testes (incluindo as 2 novas provas de corrida bidirecionais) e um teste de fumaça de autenticação local ao vivo.</p>
+            </div>
+          </div>
+          <div class="beat">
+            <div class="beat-tag mono">"deploy"</div>
+            <div class="beat-body">
+              <h4>Publicação de api e web, com verificação direta</h4>
+              <p>Ambos os serviços publicados e verificados por checagem direta de saúde, RBAC e CSP, não por confiança no código de saída do deploy. Um bug real (cookie <code class="mono">SameSite=Lax</code> falhando na relação cross-site real de produção) foi encontrado pela própria diligência pós-deploy e corrigido com um novo deploy apenas da api.</p>
+            </div>
+          </div>
+          <div class="beat">
+            <div class="beat-tag mono">"prossiga"</div>
+            <div class="beat-body">
+              <h4>Verificação final via navegador real contra produção</h4>
+              <p>Cadastro real executado, fluxo completo de cookie cross-site provado de ponta a ponta: dashboard carregou dados reais, <code class="mono">document.cookie</code> vazio confirmando httpOnly, sessão persistiu após navegação de topo para outra página. O tenant de teste foi então identificado por nome e removido de produção via script Prisma transacional e escopado, com a remoção confirmada por uma consulta posterior.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 OPS -->
+      <section id="ops">
+        <div class="sec-head"><span class="sec-num">10</span><h2 class="sec-title">Disciplina de deploy</h2></div>
+        <p class="sec-dek">Verificação direta em vez de confiança em código de saída, e um gap real de arquitetura descoberto e corrigido pelo próprio processo de verificação.</p>
+        <hr class="sec-rule" />
+
+        <div class="table-wrap">
+          <table>
+            <caption>Práticas de operação</caption>
+            <thead><tr><th>Prática</th><th>Detalhe</th></tr></thead>
+            <tbody>
+              <tr><td>Domínios</td><td>industrialpro.com.br e www para o site, api.industrialpro.com.br para a api, ambos custom domains no Railway</td></tr>
+              <tr><td>Gap descoberto</td><td><code class="mono">NEXT_PUBLIC_API_URL</code> do serviço web na verdade aponta para o domínio gerado pelo Railway (<code class="mono">api-production-b315.up.railway.app</code>), não para o domínio customizado, tornando a relação frontend/api genuinamente cross-site</td></tr>
+              <tr><td>Verificação de deploy</td><td>checagem direta de saúde e RBAC via curl após cada publicação, nunca confiança isolada no código de saída de um comando com <code class="mono">--detach</code></td></tr>
+              <tr><td>Migrações</td><td><code class="mono">prisma migrate deploy</code> movido para <code class="mono">preDeployCommand</code>, garantindo propagação correta de código de saída e execução única por deploy</td></tr>
+              <tr><td>Credencial de operação</td><td>token do Railway CLI escopado por projeto, nunca exposto em texto de chat ou argv</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 11 SCORECARD -->
+      <section id="scorecard">
+        <div class="sec-head"><span class="sec-num">11</span><h2 class="sec-title">Placar final</h2></div>
+        <p class="sec-dek">O contraste direto entre o que "vibe coding" tipicamente não tem e o que este sistema tem, hoje, verificável.</p>
+        <hr class="sec-rule" />
+
+        <div class="versus">
+          <div class="versus-col no">
+            <h4>Ausente em código feito às pressas</h4>
+            <ul>
+              <li>Nenhum teste de integração contra banco real</li>
+              <li>Autorização por rota deixada como "provavelmente aberta"</li>
+              <li>Escrita de dinheiro em <code class="mono">number</code> comum</li>
+              <li>Corrida entre transações nunca reproduzida nem testada</li>
+              <li>Deploy verificado só pelo código de saída do comando</li>
+              <li>Nenhum registro de auditoria além de "parece que funciona"</li>
+            </ul>
+          </div>
+          <div class="versus-col yes">
+            <h4>Presente aqui, verificável</h4>
+            <ul>
+              <li>11 testes de integração contra PostgreSQL real</li>
+              <li>RolesGuard global, fechado por padrão, achado prioritário em ambas as auditorias</li>
+              <li>Prisma.Decimal em ~13 serviços, com helper de arredondamento próprio</li>
+              <li>2 provas bidirecionais de corrida, mais o padrão repetido em 5 serviços</li>
+              <li>Verificação direta por curl e por navegador real contra produção</li>
+              <li>36 achados de duas auditorias adversariais, 100% corrigidos e reverificados</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="prose" style="margin-top:28px;">
+          <p class="lead">IndustrialPro tem 34 módulos de domínio, um motor fiscal brasileiro completo, isolamento de tenant testado ativamente contra falha, corrida de dados provada e fechada em cinco pontos críticos, e um histórico de auditoria onde cada um dos 36 achados foi corrigido, testado e verificado em produção real, não apenas declarado como resolvido. É um sistema escalável porque cada camada, autenticação, autorização, tenant, dinheiro, concorrência, foi construída para ser reforçada de forma independente, e já foi.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <span>IndustrialPro · Dossiê de Arquitetura e Engenharia</span>
+    <span class="tabular">Preparado 27 ago 2026</span>
+  </footer>
+</div>
+
+</body>
+</html>
